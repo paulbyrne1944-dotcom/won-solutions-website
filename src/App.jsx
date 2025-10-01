@@ -21,6 +21,14 @@ import {
 } from 'lucide-react'
 import './App.css'
 
+// Add smooth scrolling behavior
+const scrollToSection = (sectionId) => {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
 function App() {
   const [formData, setFormData] = useState({
     name: '',
@@ -55,17 +63,26 @@ function App() {
               <h1 className="text-2xl font-bold text-gray-900">WON SOLUTIONS LTD</h1>
             </div>
             <nav className="hidden md:flex space-x-8">
-              <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">About</a>
-              <a href="#services" className="text-gray-700 hover:text-blue-600 transition-colors">Services</a>
-              <a href="#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+              <button onClick={() => scrollToSection('about')} className="text-gray-700 hover:text-blue-600 transition-colors">About</button>
+              <button onClick={() => scrollToSection('services')} className="text-gray-700 hover:text-blue-600 transition-colors">Services</button>
+              <button onClick={() => scrollToSection('contact')} className="text-gray-700 hover:text-blue-600 transition-colors">Contact</button>
             </nav>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto text-center">
+      <section className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden min-h-screen flex items-center">
+        <div 
+          className="absolute inset-0 bg-gradient-to-br from-blue-50 to-slate-100"
+          style={{
+            backgroundImage: `url(\'/hero-impact-image.jpg\')`,           backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundAttachment: 'fixed',
+            opacity: 0.3
+          }}
+        ></div>
+        <div className="relative max-w-7xl mx-auto text-center z-10">
           <Badge className="mb-4 bg-blue-100 text-blue-800 hover:bg-blue-200">
             Pharma • Biotech • Specialty Logistics
           </Badge>
@@ -78,10 +95,10 @@ function App() {
             to navigate complex challenges and unlock sustainable growth in Asia's dynamic markets.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+            <Button size="lg" className="bg-blue-600 hover:bg-blue-700" onClick={() => scrollToSection('contact')}>
               Get Started <ChevronRight className="ml-2 h-4 w-4" />
             </Button>
-            <Button variant="outline" size="lg">
+            <Button variant="outline" size="lg" onClick={() => scrollToSection('services')}>
               Learn More
             </Button>
           </div>
@@ -90,7 +107,7 @@ function App() {
 
       {/* About Section */}
       <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
+        <div className="relative max-w-7xl mx-auto z-10">
           <div className="text-center mb-16">
             <h3 className="text-3xl font-bold text-gray-900 mb-4">About WON SOLUTIONS LTD</h3>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -138,13 +155,148 @@ function App() {
                 </p>
               </CardContent>
             </Card>
+
+            {/* Gap Analysis */}
+            <Card className="hover:shadow-xl transition-shadow">
+              <CardHeader>
+                <Target className="h-8 w-8 text-blue-600 mb-2" />
+                <CardTitle>Gap Analysis</CardTitle>
+                <CardDescription>
+                  Turning weaknesses into strengths through comprehensive assessment
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Operational Efficiency Assessment</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Regulatory Compliance Gap Analysis</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Strategic Improvement Roadmaps</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Training & Education */}
+            <Card className="hover:shadow-xl transition-shadow">
+              <CardHeader>
+                <Users className="h-8 w-8 text-blue-600 mb-2" />
+                <CardTitle>Training & Education</CardTitle>
+                <CardDescription>
+                  Comprehensive training programs for industry excellence
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Clinical Supply Chain Training</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Regulatory Compliance Education</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Leadership Development Programs</span>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Principal Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="relative max-w-7xl mx-auto z-10">
+          <div className="text-center mb-16">
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">Our Principal</h3>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Meet the experienced leader driving WON SOLUTIONS LTD's strategic vision and operational excellence.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Profile Image */}
+            <div className="text-center lg:text-left">
+              <img 
+                src="/paul-byrne-headshot.jpg" 
+                alt="Paul Byrne - Principal, WON SOLUTIONS LTD" 
+                className="w-80 h-80 rounded-full mx-auto lg:mx-0 object-cover shadow-xl border-4 border-white"
+              />
+            </div>
+
+            {/* Profile Content */}
+            <div className="space-y-6">
+              <div>
+                <h4 className="text-2xl font-bold text-gray-900 mb-2">Paul Byrne</h4>
+                <p className="text-xl text-blue-600 font-semibold mb-4">Principal & Founder</p>
+                <p className="text-lg text-gray-700 leading-relaxed">
+                  Paul brings over 20 years of senior commercial leadership experience in life sciences across APAC and EMEA. 
+                  Since establishing his presence in Asia in 2013, he has demonstrated exceptional expertise in global contract 
+                  negotiation, financial modeling, and stakeholder alignment.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card className="border-blue-200 bg-blue-50">
+                  <CardContent className="pt-6">
+                    <h5 className="font-semibold text-blue-900 mb-3">Asia-Pacific Expertise</h5>
+                    <p className="text-sm text-blue-800">
+                      Successfully established and led operations across 11 APAC countries, including the setup of 
+                      companies in Singapore and China, with proven track record in specialty logistics.
+                    </p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-green-200 bg-green-50">
+                  <CardContent className="pt-6">
+                    <h5 className="font-semibold text-green-900 mb-3">Financial Impact</h5>
+                    <p className="text-sm text-green-800">
+                      Managed $150M+ P&L responsibilities, delivered $40M+ in contracts from year 0 in new markets, 
+                      and achieved $10M+ per annum in revenue growth and cost savings.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="space-y-3">
+                <h5 className="font-semibold text-gray-900">Key Achievements:</h5>
+                <div className="grid gap-2">
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-700">Led strategic supply chain consulting across APAC, EU, and North America</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-700">Spearheaded establishment of clinical services facilities in China</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-700">Managed complex operations during COVID-19 while maintaining business continuity</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-700">Expertise in clinical supply chain optimization and patient-centric solutions</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
+      <section id="services" className="relative py-20 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
+        <img 
+          src="/consulting-image.jpg" 
+          alt="Professional Consulting" 
+          className="absolute inset-0 w-full h-full object-cover opacity-5"
+        />
+        <div className="relative max-w-7xl mx-auto z-10">
           <div className="text-center mb-16">
             <h3 className="text-3xl font-bold text-gray-900 mb-4">Our Services</h3>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -153,7 +305,7 @@ function App() {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-5 gap-6 mb-12">
             {/* Market Access & Commercialization */}
             <Card className="hover:shadow-xl transition-shadow">
               <CardHeader>
@@ -175,6 +327,14 @@ function App() {
                 <div className="flex items-start space-x-2">
                   <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-gray-600">Commercial Effectiveness & Omnichannel Strategies</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Cell & Gene Therapy Market Entry</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Radiopharmaceuticals Commercialization</span>
                 </div>
               </CardContent>
             </Card>
@@ -200,6 +360,14 @@ function App() {
                 <div className="flex items-start space-x-2">
                   <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-gray-600">Operational Efficiency & Process Improvement</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Cell & Gene Therapy Supply Chain</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Radiopharmaceuticals Logistics</span>
                 </div>
               </CardContent>
             </Card>
@@ -228,13 +396,125 @@ function App() {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Gap Analysis */}
+            <Card className="hover:shadow-xl transition-shadow">
+              <CardHeader>
+                <Target className="h-8 w-8 text-blue-600 mb-2" />
+                <CardTitle>Gap Analysis</CardTitle>
+                <CardDescription>
+                  Turning weaknesses into strengths through comprehensive assessment
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Operational Efficiency Assessment</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Regulatory Compliance Gap Analysis</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Strategic Improvement Roadmaps</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Training & Education */}
+            <Card className="hover:shadow-xl transition-shadow">
+              <CardHeader>
+                <Users className="h-8 w-8 text-blue-600 mb-2" />
+                <CardTitle>Training & Education</CardTitle>
+                <CardDescription>
+                  Comprehensive training programs for industry excellence
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Clinical Supply Chain Training</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Regulatory Compliance Education</span>
+                </div>
+                <div className="flex items-start space-x-2">
+                  <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">Leadership Development Programs</span>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Future Services Section */}
+          <div className="mt-16">
+            <div className="text-center mb-12">
+              <h4 className="text-2xl font-bold text-gray-900 mb-4">Future Services</h4>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                Expanding our capabilities to meet emerging industry needs and technological advancements.
+              </p>
+            </div>
+
+            <div className="grid lg:grid-cols-2 gap-8">
+              {/* AI-Driven Solutions */}
+              <Card className="hover:shadow-xl transition-shadow border-blue-200 bg-blue-50">
+                <CardHeader>
+                  <Zap className="h-8 w-8 text-blue-600 mb-2" />
+                  <CardTitle className="text-blue-900">AI-Driven Solutions</CardTitle>
+                  <CardDescription className="text-blue-700">
+                    Exploring intelligent automation to enhance logistics, forecasting, and operational decision-making
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-blue-800">Predictive Analytics for Supply Chain Optimization</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-blue-800">Intelligent Demand Forecasting</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-blue-800">Automated Decision Support Systems</span>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* ISO Standards Auditing */}
+              <Card className="hover:shadow-xl transition-shadow border-green-200 bg-green-50">
+                <CardHeader>
+                  <Shield className="h-8 w-8 text-green-600 mb-2" />
+                  <CardTitle className="text-green-900">ISO Standards Auditing</CardTitle>
+                  <CardDescription className="text-green-700">
+                    Building capabilities to support ISO-compliant audits and quality assurance frameworks
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-green-800">ISO 9001 Quality Management Systems</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-green-800">ISO 13485 Medical Device Quality Systems</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-green-800">Compliance Assessment & Gap Analysis</span>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
+      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="relative max-w-7xl mx-auto z-10">
           <div className="text-center mb-16">
             <h3 className="text-3xl font-bold text-gray-900 mb-4">Contact Us</h3>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
@@ -310,21 +590,21 @@ function App() {
                     <Mail className="h-5 w-5 text-blue-600" />
                     <div>
                       <p className="font-medium">Email</p>
-                      <p className="text-gray-600">info@wonsolutions.com</p>
+                      <p className="text-gray-600">paul@won-solutions.com</p>
                     </div>
                   </div>
                   <div className="flex items-center space-x-3 mb-4">
                     <Phone className="h-5 w-5 text-blue-600" />
                     <div>
                       <p className="font-medium">Phone</p>
-                      <p className="text-gray-600">+65 1234 5678</p>
+                      <p className="text-gray-600">+82 (0) 10 845 11 303</p>
                     </div>
                   </div>
                   <div className="flex items-center space-x-3">
                     <MapPin className="h-5 w-5 text-blue-600" />
                     <div>
                       <p className="font-medium">Address</p>
-                      <p className="text-gray-600">Singapore, Asia-Pacific</p>
+                      <p className="text-gray-600">Won Solutions Ltd<br/>4 Carnegie Street<br/>Lurgan<br/>Craigavon<br/>County Armagh<br/>BT66 6AR<br/>NORTHERN IRELAND</p>
                     </div>
                   </div>
                 </CardContent>
